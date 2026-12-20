@@ -30,6 +30,7 @@
     pointer-events: none;
     z-index: 0;
     will-change: transform, opacity;
+    contain: content;
   }
   @keyframes floatUp {
     0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
@@ -76,11 +77,10 @@
     text-align: center;
     outline: none;
     width: 260px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease;
   }
   .lock-input:focus {
     border-color: #b967ff;
-    box-shadow: 0 0 20px rgba(185, 103, 255, 0.7);
   }
   .lock-btn {
     margin-top: 18px;
@@ -92,11 +92,10 @@
     font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-    box-shadow: 0 0 20px rgba(185, 103, 255, 0.5);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     will-change: transform;
   }
-  .lock-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(185, 103, 255, 0.9); }
+  .lock-btn:hover { transform: scale(1.05); }
   .lock-btn:active { transform: scale(0.97); }
   #lock-error { color: #ff4d8d; margin-top: 12px; font-size: 0.9rem; min-height: 20px; }
 
@@ -137,7 +136,7 @@
     width: 260px;
     height: 260px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(185, 103, 255, 0.55), transparent 70%);
+    background: radial-gradient(circle, rgba(185, 103, 255, 0.45), transparent 70%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -166,7 +165,8 @@
   .envelope-icon {
     font-size: 9rem;
     display: block;
-    filter: drop-shadow(0 0 40px rgba(185, 103, 255, 0.95));
+    /* استبدلنا drop-shadow بـ text-shadow (أرخص بكتير) */
+    text-shadow: 0 0 30px rgba(185, 103, 255, 0.95);
   }
 
   .envelope-text {
@@ -175,7 +175,7 @@
     margin-top: 35px;
     font-weight: bold;
     letter-spacing: 1px;
-    text-shadow: 0 0 20px rgba(185, 103, 255, 0.7);
+    text-shadow: 0 0 15px rgba(185, 103, 255, 0.7);
     animation: pulse 2s ease-in-out infinite;
   }
   .envelope-subtext { color: #b38ae6; font-size: 1rem; margin-top: 10px; }
@@ -184,14 +184,13 @@
   #content { display: none; max-width: 720px; width: 100%; position: relative; z-index: 2; }
 
   .love-card {
-    background: linear-gradient(145deg, rgba(35, 0, 65, 0.92), rgba(8, 0, 16, 0.9));
+    /* شيلنا backdrop-filter: blur(10px) - كان القاتل الأول للأداء */
+    background: linear-gradient(145deg, rgba(35, 0, 65, 0.97), rgba(8, 0, 16, 0.97));
     border: 2px solid rgba(185, 103, 255, 0.45);
     border-radius: 25px;
     padding: 30px 25px;
-    box-shadow: 0 0 60px rgba(138, 43, 226, 0.35), inset 0 0 40px rgba(185, 103, 255, 0.12);
-    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.25);
     animation: fadeIn 0.8s ease;
-    will-change: opacity, transform;
   }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
@@ -207,7 +206,6 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 6px;
-    text-shadow: 0 0 30px rgba(185, 103, 255, 0.4);
   }
   .subtitle {
     text-align: center;
@@ -217,24 +215,29 @@
     letter-spacing: 1px;
   }
 
-  /* صورة إيتن */
+  /* صورة إيتن - استخدمنا conic-gradient بيلف بـ transform بدل background-position */
   .photo-frame {
+    position: relative;
     width: 190px;
     height: 190px;
     margin: 0 auto 20px;
     border-radius: 50%;
     padding: 6px;
-    background: linear-gradient(45deg, #b967ff, #4b0082, #e0b3ff, #b967ff);
-    background-size: 200% 200%;
-    animation: shine 4s linear infinite;
-    box-shadow: 0 0 40px rgba(185, 103, 255, 0.65);
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(185, 103, 255, 0.5);
   }
-  @keyframes shine {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  .photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg, #b967ff, #e0b3ff, #4b0082, #b967ff);
+    animation: spin 4s linear infinite;
+    z-index: 0;
   }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .photo-frame img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     border-radius: 50%;
@@ -251,7 +254,7 @@
     padding: 18px 12px;
     margin-bottom: 20px;
     text-align: center;
-    box-shadow: 0 0 30px rgba(138, 43, 226, 0.25);
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
   }
   .counter-title {
     font-size: 1rem;
@@ -269,7 +272,6 @@
     border-radius: 15px;
     padding: 12px 4px;
     border: 1px solid rgba(185, 103, 255, 0.45);
-    box-shadow: inset 0 0 15px rgba(185, 103, 255, 0.15);
   }
   .counter-num {
     font-size: 1.6rem;
@@ -297,7 +299,6 @@
     border-radius: 50px;
     padding: 12px 20px;
     margin-bottom: 20px;
-    box-shadow: 0 0 25px rgba(185, 103, 255, 0.25);
   }
   .music-note {
     font-size: 1.3rem;
@@ -333,7 +334,6 @@
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
                 background 0.3s ease,
                 border-color 0.3s ease,
-                box-shadow 0.3s ease,
                 color 0.3s ease;
     display: flex;
     align-items: center;
@@ -347,13 +347,11 @@
     background: linear-gradient(45deg, #6a0dad, #b967ff);
     color: #fff;
     border-color: #e0b3ff;
-    box-shadow: 0 0 25px rgba(185, 103, 255, 0.7);
   }
   .part-tab.active-sorry {
     background: linear-gradient(45deg, #220033, #5c0099);
     color: #fff;
     border-color: #b967ff;
-    box-shadow: 0 0 25px rgba(138, 43, 226, 0.5), inset 0 0 15px rgba(185, 103, 255, 0.3);
   }
 
   .part-section { display: none; }
@@ -588,7 +586,6 @@
     const error = document.getElementById("lock-error");
 
     if (input === SECRET_PASSWORD.toLowerCase()) {
-      // fade out lock
       lockEl.classList.add("fade-out");
       setTimeout(() => {
         lockEl.style.display = "none";
@@ -639,7 +636,6 @@
       tabLove.classList.remove("active-love", "active-sorry");
     }
 
-    // لو الأغنية مش شغالة، شغلها (بدون قطع لو شغالة)
     if (songEl.paused) {
       try { songEl.currentTime = START_SECOND; } catch(e) {}
       songEl.volume = TARGET_VOLUME;
@@ -647,10 +643,10 @@
     }
   }
 
-  // ===== ⏳ عداد الحب (متزامن مع حدود الثانية) =====
+  // ===== ⏳ عداد الحب =====
   function updateCounter() {
     const now = Date.now();
-    const diff = Math.max(0, now - LOVE_START); // حماية من القيم السالبة
+    const diff = Math.max(0, now - LOVE_START);
 
     const sec  = Math.floor(diff / 1000);
     const min  = Math.floor(sec / 60);
@@ -666,7 +662,6 @@
   let counterTimer = null;
   function startCounter() {
     updateCounter();
-    // نظبط التحديث على حدود الثانية الحقيقية
     const now = Date.now();
     const delay = 1000 - (now % 1000) + 5;
     counterTimer = setTimeout(startCounter, delay);
@@ -682,7 +677,6 @@
       } catch (e) {}
     };
 
-    // 🔉 خلي الصوت 50% قبل التشغيل
     songEl.volume = TARGET_VOLUME;
     seekToStart();
 
@@ -708,7 +702,8 @@
     }
   }
 
-  // ===== 💜 قلوب طايرة (معدل أقل لسلاسة أكثر) =====
+  // ===== 💜 قلوب طايرة (معدل أقل = أداء أحسن) =====
+  let heartTimer = null;
   function startHearts() {
     const emojis = ["💜", "🖤", "💕", "✨", "🌙"];
 
@@ -719,15 +714,14 @@
       h.style.left = Math.random() * 100 + "%";
       h.style.fontSize = (18 + Math.random() * 25) + "px";
       h.style.animationDuration = (6 + Math.random() * 6) + "s";
-      h.style.willChange = "transform, opacity";
       document.body.appendChild(h);
-      setTimeout(() => h.remove(), 12000);
+      setTimeout(() => h.remove(), 9000);
     }
 
-    // دفعة أولى
-    spawn(); spawn(); spawn();
-    // ثم معدل أقل (800ms بدل 500ms) لتقليل استهلاك الـ CPU
-    setInterval(spawn, 800);
+    // دفعة أولى أخف
+    spawn(); spawn();
+    // معدل أقل: 1500ms بدل 800ms
+    heartTimer = setInterval(spawn, 1500);
   }
 
   // ===== تشغيل كل حاجة =====
@@ -738,6 +732,32 @@
     startCounter();
     startHearts();
   }
+
+  // ===== ⏸️ إيقاف الأنيميشن لما التاب يختفي =====
+  document.addEventListener("visibilitychange", () => {
+    if (!document.getAnimations) return;
+    const anims = document.getAnimations();
+    if (document.hidden) {
+      anims.forEach(a => { try { a.pause(); } catch(e) {} });
+      if (heartTimer) { clearInterval(heartTimer); heartTimer = null; }
+    } else {
+      anims.forEach(a => { try { a.play(); } catch(e) {} });
+      if (!heartTimer && appStarted) {
+        // نرجع نشغّل القلوب
+        heartTimer = setInterval(() => {
+          const emojis = ["💜", "🖤", "💕", "✨", "🌙"];
+          const h = document.createElement("div");
+          h.className = "heart-bg";
+          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          h.style.left = Math.random() * 100 + "%";
+          h.style.fontSize = (18 + Math.random() * 25) + "px";
+          h.style.animationDuration = (6 + Math.random() * 6) + "s";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 9000);
+        }, 1500);
+      }
+    }
+  });
 
   // ===== عند إعادة فتح الصفحة =====
   if (sessionStorage.getItem("unlocked") === "yes") {
