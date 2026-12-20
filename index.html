@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لإيتن 💜</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, #3b0066 0%, #150026 45%, #000000 100%);
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  /* قلوب طايرة */
+  .heart-bg {
+    position: fixed;
+    color: rgba(185, 103, 255, 0.35);
+    font-size: 30px;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, opacity;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== بوابة الباسورد ===== */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, #2e0052 0%, #05000a 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    will-change: opacity;
+  }
+  #lock-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #lock-screen h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #b967ff, #e0b3ff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #lock-screen p { color: #d8b4ff; margin-bottom: 25px; }
+  .lock-input {
+    padding: 14px 20px;
+    border-radius: 30px;
+    border: 2px solid #9b30ff;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+    width: 260px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .lock-input:focus {
+    border-color: #b967ff;
+    box-shadow: 0 0 20px rgba(185, 103, 255, 0.7);
+  }
+  .lock-btn {
+    margin-top: 18px;
+    padding: 12px 40px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #6a0dad, #b967ff);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    box-shadow: 0 0 20px rgba(185, 103, 255, 0.5);
+    will-change: transform;
+  }
+  .lock-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(185, 103, 255, 0.9); }
+  .lock-btn:active { transform: scale(0.97); }
+  #lock-error { color: #ff4d8d; margin-top: 12px; font-size: 0.9rem; min-height: 20px; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+
+  /* ===== شاشة الجواب 💌 ===== */
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, #2e0052 0%, #05000a 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    will-change: opacity;
+  }
+  #envelope-screen.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .envelope-container { position: relative; display: inline-block; }
+
+  .envelope-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(185, 103, 255, 0.55), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 2s ease-in-out infinite;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .envelope-wrapper {
+    cursor: pointer;
+    animation: floatEnvelope 2.5s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    will-change: transform;
+  }
+  .envelope-wrapper:hover { transform: scale(1.12); }
+  .envelope-wrapper:active { transform: scale(0.92); }
+
+  @keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-18px) rotate(4deg); }
+  }
+
+  .envelope-icon {
+    font-size: 9rem;
+    display: block;
+    filter: drop-shadow(0 0 40px rgba(185, 103, 255, 0.95));
+  }
+
+  .envelope-text {
+    color: #d8b4ff;
+    font-size: 1.5rem;
+    margin-top: 35px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(185, 103, 255, 0.7);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .envelope-subtext { color: #b38ae6; font-size: 1rem; margin-top: 10px; }
+
+  /* ===== محتوى الرسالة ===== */
+  #content { display: none; max-width: 720px; width: 100%; position: relative; z-index: 2; }
+
+  .love-card {
+    background: linear-gradient(145deg, rgba(35, 0, 65, 0.92), rgba(8, 0, 16, 0.9));
+    border: 2px solid rgba(185, 103, 255, 0.45);
+    border-radius: 25px;
+    padding: 30px 25px;
+    box-shadow: 0 0 60px rgba(138, 43, 226, 0.35), inset 0 0 40px rgba(185, 103, 255, 0.12);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.8s ease;
+    will-change: opacity, transform;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .title {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #9b30ff, #e0b3ff, #b967ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    text-shadow: 0 0 30px rgba(185, 103, 255, 0.4);
+  }
+  .subtitle {
+    text-align: center;
+    color: #d8b4ff;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+
+  /* صورة إيتن */
+  .photo-frame {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(45deg, #b967ff, #4b0082, #e0b3ff, #b967ff);
+    background-size: 200% 200%;
+    animation: shine 4s linear infinite;
+    box-shadow: 0 0 40px rgba(185, 103, 255, 0.65);
+  }
+  @keyframes shine {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #0a0012;
+    display: block;
+  }
+
+  /* عداد الحب */
+  .love-counter {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.22), rgba(75, 0, 130, 0.28));
+    border: 2px solid rgba(185, 103, 255, 0.55);
+    border-radius: 20px;
+    padding: 18px 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.25);
+  }
+  .counter-title {
+    font-size: 1rem;
+    color: #d8b4ff;
+    margin-bottom: 12px;
+    font-weight: bold;
+  }
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .counter-box {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 15px;
+    padding: 12px 4px;
+    border: 1px solid rgba(185, 103, 255, 0.45);
+    box-shadow: inset 0 0 15px rgba(185, 103, 255, 0.15);
+  }
+  .counter-num {
+    font-size: 1.6rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #9b30ff, #e0b3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .counter-label {
+    font-size: 0.72rem;
+    color: #d8b4ff;
+    margin-top: 4px;
+  }
+
+  /* شريط الأغنية */
+  .music-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(40, 0, 75, 0.8), rgba(12, 0, 24, 0.85));
+    border: 2px solid rgba(185, 103, 255, 0.5);
+    border-radius: 50px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(185, 103, 255, 0.25);
+  }
+  .music-note {
+    font-size: 1.3rem;
+    animation: noteFloat 1.5s ease-in-out infinite;
+  }
+  @keyframes noteFloat {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50%      { transform: translateY(-6px) rotate(8deg); }
+  }
+  .music-text {
+    font-size: 0.9rem;
+    color: #e0b3ff;
+    font-weight: bold;
+  }
+  .music-text span { color: #b967ff; font-weight: normal; }
+
+  /* تقسيم الموقع */
+  .parts-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .part-tab {
+    padding: 14px 10px;
+    border-radius: 18px;
+    border: 2px solid rgba(185, 103, 255, 0.45);
+    background: rgba(0, 0, 0, 0.5);
+    color: #d8b4ff;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    will-change: transform;
+  }
+  .part-tab:hover { transform: translateY(-2px); border-color: #b967ff; }
+  .part-tab:active { transform: translateY(0) scale(0.98); }
+  .part-tab.active-love {
+    background: linear-gradient(45deg, #6a0dad, #b967ff);
+    color: #fff;
+    border-color: #e0b3ff;
+    box-shadow: 0 0 25px rgba(185, 103, 255, 0.7);
+  }
+  .part-tab.active-sorry {
+    background: linear-gradient(45deg, #220033, #5c0099);
+    color: #fff;
+    border-color: #b967ff;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.5), inset 0 0 15px rgba(185, 103, 255, 0.3);
+  }
+
+  .part-section { display: none; }
+  .part-section.active {
+    display: block;
+    animation: sectionFade 0.35s ease;
+  }
+  @keyframes sectionFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* نص الرسالة */
+  .love-text, .sorry-text {
+    background: rgba(0, 0, 0, 0.38);
+    border-radius: 18px;
+    padding: 22px 20px;
+    border-right: 4px solid #b967ff;
+    border-left: 4px solid #6a0dad;
+    line-height: 2;
+    font-size: 1.05rem;
+    color: #f3e6ff;
+    text-align: right;
+  }
+  .sorry-text {
+    border-right-color: #9b30ff;
+    border-left-color: #e0b3ff;
+    background: rgba(18, 0, 34, 0.55);
+  }
+  .love-text p, .sorry-text p {
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: reveal 0.6s forwards;
+  }
+  .love-text p:last-child, .sorry-text p:last-child { margin-bottom: 0; }
+  @keyframes reveal { to { opacity: 1; } }
+
+  .highlight {
+    color: #d8b4ff;
+    font-weight: bold;
+    font-size: 1.15rem;
+  }
+
+  .hearts-row {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-top: 20px;
+    letter-spacing: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  /* احترام تفضيل المستخدم بحركة أقل */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .heart-bg { display: none !important; }
+  }
+
+  @media (max-width: 500px) {
+    .title { font-size: 1.8rem; }
+    .photo-frame { width: 160px; height: 160px; }
+    .love-text, .sorry-text { font-size: 0.96rem; padding: 16px; }
+    .counter-num { font-size: 1.3rem; }
+    .counter-box { padding: 10px 3px; }
+    .envelope-icon { font-size: 7rem; }
+    .envelope-text { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1️⃣ بوابة الباسورد -->
+<div id="lock-screen">
+  <h1>💜 ايتن 💜</h1>
+  <p>اكتبي كلمة السر عشان تدخلي</p>
+  <input type="password" id="password" class="lock-input" placeholder="كلمة السر...">
+  <button class="lock-btn" onclick="checkPassword()">دخول 💜</button>
+  <div id="lock-error"></div>
+</div>
+
+<!-- 2️⃣ شاشة الجواب 💌 -->
+<div id="envelope-screen">
+  <div class="envelope-container">
+    <div class="envelope-glow"></div>
+    <div class="envelope-wrapper" onclick="openLetter()">
+      <span class="envelope-icon">💌</span>
+    </div>
+  </div>
+  <p class="envelope-text">دوسي على الجواب 💌</p>
+  <p class="envelope-subtext">فيه رسالة مستنياكي...</p>
+</div>
+
+<!-- 3️⃣ محتوى الرسالة -->
+<div id="content">
+  <div class="love-card">
+
+    <h1 class="title">لنور عيوني 💜</h1>
+    <p class="subtitle">— رسالة من قلبي —</p>
+
+    <!-- صورة ايتن -->
+    <div class="photo-frame">
+      <img src="aiten.jpg" alt="ايتن" id="aitenImg">
+    </div>
+
+    <!-- عداد الحب -->
+    <div class="love-counter">
+      <div class="counter-title">⏳ بقالنا مع بعض</div>
+      <div class="counter-grid">
+        <div class="counter-box">
+          <span class="counter-num" id="days">0</span>
+          <div class="counter-label">يوم</div>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="hours">0</span>
+          <div class="counter-label">ساعة</div>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="minutes">0</span>
+          <div class="counter-label">دقيقة</div>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="seconds">0</span>
+          <div class="counter-label">ثانية</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- شريط الأغنية -->
+    <div class="music-bar">
+      <span class="music-note">🎵</span>
+      <span class="music-text">ولا عايز حبيب تاني <span>— عمرو دياب</span></span>
+      <span class="music-note">🎶</span>
+    </div>
+    <audio id="song" src="amr-diab.mp3" loop preload="auto"></audio>
+
+    <!-- التبويبات -->
+    <div class="parts-tabs">
+      <button class="part-tab active-love" id="tabLove" onclick="showPart('love')">بحبك 💜</button>
+      <button class="part-tab" id="tabSorry" onclick="showPart('sorry')">اسف 🤍</button>
+    </div>
+
+    <!-- الجزء الأول: بحبك -->
+    <div class="part-section active" id="part-love">
+      <div class="love-text">
+        <p class="highlight" style="animation-delay:0.1s">بحبك 💜</p>
+        <p style="animation-delay:0.4s">بصي بقا ينور عيوني... نا مش بس بحبك، نا بعشقك يا قلبي. بموت فيكي، وأي حاجة فيكي بموت فيها وبعشقها.</p>
+        <p style="animation-delay:0.8s">بحبك حتى واحنا زعلانين من بعض ومتخانقين. بحبك وهفضل أحبك حتى لو عملتي حاجة غلط مثلاً. بحبك لما تتعصبي، وبحبك لما أحس بغيرتك عليا كد برضه. بجد بحبك في كل حالاتك.</p>
+        <p style="animation-delay:1.2s">والله العظيم بيبقى نفسي أفضل أقولك "بحبك" كد كل شوية، لأن بجد حبي ليكي بيزيد كل يوم والله وكل ثانية.</p>
+        <p style="animation-delay:1.6s">عارفه لما بلاقيكي مدايقة أو زعلانة من حاجة، حتى لو مقولتليش عليها، نا ببقى حاسس بيكي، وبيبقى نفسي آخدك في حضني وأطبطب عليكي كد وأقولك: حقك عليا يا عيوني، وملعون أبو اللي يزعلك.</p>
+        <p style="animation-delay:2.0s">وببقى عايز أروح أموت اللي زعلك ده والله، وبجد بيبقى جوايا إني أقولك متزعليش من حد ميستهالش زعلك ده عليه أصلاً، بس عارف إنه بيكون غصب..</p>
+        <p style="animation-delay:2.4s">نا بغير عليكي أوي والله، نتي ممكن يوصلك إن ده شك أو تحكم، بس والله العظيم لا، نا بيبقى اللي جوايا بس، اللي هو نا مش عايز حد يكلمك ولا يبصلك غيري، ولا حتى يفكر فيكي، لأنك بتاعتي نا وبس ومينفعش تكوني لحد غيري.</p>
+        <p style="animation-delay:2.8s">عايز أقولك إنك مش بس حبيبتي، نتي بنتي اللي بموت فيها وبعشقها، ومراتي اللي بتمنى إنها تكون من نصيبي وهعمل أي حاجة عشان تكوني ليا، وصحبتي اللي بجري عليها وأحكيلها كل حاجة، وأمي اللي بتسندني وقت ضعفي.</p>
+        <p class="highlight" style="animation-delay:3.2s">بجد نتي كل حاجة ليا في الدنيا دي، وعمري مهبطل أحبك يروح قلبي 💜</p>
+      </div>
+    </div>
+
+    <!-- الجزء الثاني: اسف -->
+    <div class="part-section" id="part-sorry">
+      <div class="sorry-text">
+        <p class="highlight" style="animation-delay:0.1s">اسف 🤍</p>
+        <p style="animation-delay:0.4s">نا اسف بجد، اسف على كل مره زعلتك فيها ينور عيوني.</p>
+        <p style="animation-delay:0.8s">نا عارف اني قولتلك اسف دي كتير قبل، بس نا والله بحاول علي قد مقدر اغير من نفسي ومزعلكيش. يمكن ده مش باين اوي بس نا هتغير والله ومش هزعلك تاني يحياتي، وهفضل اغير من نفسي عشانك وعشان نفضل مع بعض ديما انشاء الله.</p>
+        <p style="animation-delay:1.2s">وعلافكره يعني نا مهما كنت قولتلك حاجه تزعل قبل كده فهو غصب عني والله، وعمرها مكانت من قلبي ابدا. يمكن اكون كنت متعصب من حاجه او كد، بس نا عارف ان ده غلط ومش المفروض اني اعاملك بمزاجي او حسب مودي او كد.</p>
+        <p style="animation-delay:1.6s">بس نا بحاول ابطل ده والله، مش عايزك تزعلي مني ينور عيوني والله.</p>
+        <p class="highlight" style="animation-delay:2.0s">وبجد نا اسفلك 🤍</p>
+      </div>
+    </div>
+
+    <div class="hearts-row">💜 🖤 💜 🖤 💜</div>
+
+  </div>
+</div>
+
+<script>
+  // 🔐 كلمة السر
+  const SECRET_PASSWORD = "ayten";
+
+  // ⏳ تاريخ ارتباطكم
+  const LOVE_START = new Date(2026, 8, 6, 0, 0, 0).getTime();
+
+  // 🎵 الأغنية تبدأ من الثانية 40
+  const START_SECOND = 40;
+
+  // 🔉 مستوى الصوت 50%
+  const TARGET_VOLUME = 0.5;
+
+  const songEl = document.getElementById("song");
+  const lockEl = document.getElementById("lock-screen");
+  const envEl  = document.getElementById("envelope-screen");
+  const contentEl = document.getElementById("content");
+
+  // 🔊 خلي الصوت 50% على طول
+  songEl.volume = TARGET_VOLUME;
+
+  // 🖼️ fallback للصورة
+  (function() {
+    const img = document.getElementById("aitenImg");
+    const fallbacks = [
+      "ayten.jpg",
+      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><rect width='100%' height='100%' fill='%233b0066'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>💜</text></svg>"
+    ];
+    let i = 0;
+    img.onerror = function() {
+      if (i < fallbacks.length) {
+        this.src = fallbacks[i++];
+      } else {
+        this.onerror = null;
+      }
+    };
+  })();
+
+  // تجهيز الأغنية للبدء من الثانية 40
+  songEl.addEventListener("loadedmetadata", () => {
+    try {
+      if (songEl.duration && songEl.duration > START_SECOND) {
+        songEl.currentTime = START_SECOND;
+      }
+      songEl.volume = TARGET_VOLUME;
+    } catch (e) {}
+  });
+
+  // ===== 1️⃣ التحقق من كلمة السر =====
+  function checkPassword() {
+    const input = document.getElementById("password").value.trim().toLowerCase();
+    const error = document.getElementById("lock-error");
+
+    if (input === SECRET_PASSWORD.toLowerCase()) {
+      // fade out lock
+      lockEl.classList.add("fade-out");
+      setTimeout(() => {
+        lockEl.style.display = "none";
+        envEl.classList.add("visible");
+      }, 500);
+      sessionStorage.setItem("unlocked", "yes");
+    } else {
+      error.textContent = "كلمة السر غلط يا قلبي 💔";
+      lockEl.style.animation = "none";
+      setTimeout(() => { lockEl.style.animation = "shake 0.4s"; }, 10);
+    }
+  }
+
+  document.getElementById("password").addEventListener("keypress", e => {
+    if (e.key === "Enter") checkPassword();
+  });
+
+  // ===== 2️⃣ فتح الجواب =====
+  function openLetter() {
+    envEl.classList.remove("visible");
+    setTimeout(() => {
+      envEl.style.display = "none";
+      contentEl.style.display = "block";
+      autoPlayMusic();
+      startApp();
+    }, 400);
+    sessionStorage.setItem("opened", "yes");
+  }
+
+  // ===== 3️⃣ التبديل بين الجزئين =====
+  function showPart(part) {
+    const tabLove  = document.getElementById("tabLove");
+    const tabSorry = document.getElementById("tabSorry");
+    const partLove  = document.getElementById("part-love");
+    const partSorry = document.getElementById("part-sorry");
+
+    if (part === "love") {
+      partLove.classList.add("active");
+      partSorry.classList.remove("active");
+      tabLove.classList.add("active-love");
+      tabLove.classList.remove("active-sorry");
+      tabSorry.classList.remove("active-sorry", "active-love");
+    } else {
+      partSorry.classList.add("active");
+      partLove.classList.remove("active");
+      tabSorry.classList.add("active-sorry");
+      tabSorry.classList.remove("active-love");
+      tabLove.classList.remove("active-love", "active-sorry");
+    }
+
+    // لو الأغنية مش شغالة، شغلها (بدون قطع لو شغالة)
+    if (songEl.paused) {
+      try { songEl.currentTime = START_SECOND; } catch(e) {}
+      songEl.volume = TARGET_VOLUME;
+      songEl.play().catch(() => {});
+    }
+  }
+
+  // ===== ⏳ عداد الحب (متزامن مع حدود الثانية) =====
+  function updateCounter() {
+    const now = Date.now();
+    const diff = Math.max(0, now - LOVE_START); // حماية من القيم السالبة
+
+    const sec  = Math.floor(diff / 1000);
+    const min  = Math.floor(sec / 60);
+    const hr   = Math.floor(min / 60);
+    const days = Math.floor(hr / 24);
+
+    document.getElementById("days").textContent    = days;
+    document.getElementById("hours").textContent   = hr % 24;
+    document.getElementById("minutes").textContent = min % 60;
+    document.getElementById("seconds").textContent = sec % 60;
+  }
+
+  let counterTimer = null;
+  function startCounter() {
+    updateCounter();
+    // نظبط التحديث على حدود الثانية الحقيقية
+    const now = Date.now();
+    const delay = 1000 - (now % 1000) + 5;
+    counterTimer = setTimeout(startCounter, delay);
+  }
+
+  // ===== 🎵 تشغيل الأغنية من الثانية 40 =====
+  function autoPlayMusic() {
+    const seekToStart = () => {
+      try {
+        if (songEl.duration && songEl.duration > START_SECOND) {
+          songEl.currentTime = START_SECOND;
+        }
+      } catch (e) {}
+    };
+
+    // 🔉 خلي الصوت 50% قبل التشغيل
+    songEl.volume = TARGET_VOLUME;
+    seekToStart();
+
+    const playPromise = songEl.play();
+
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          if (songEl.currentTime < START_SECOND) seekToStart();
+          songEl.volume = TARGET_VOLUME;
+        })
+        .catch(() => {
+          const unlock = () => {
+            seekToStart();
+            songEl.volume = TARGET_VOLUME;
+            songEl.play().catch(() => {});
+            document.removeEventListener("touchstart", unlock);
+            document.removeEventListener("click", unlock);
+          };
+          document.addEventListener("touchstart", unlock, { once: true, passive: true });
+          document.addEventListener("click", unlock, { once: true });
+        });
+    }
+  }
+
+  // ===== 💜 قلوب طايرة (معدل أقل لسلاسة أكثر) =====
+  function startHearts() {
+    const emojis = ["💜", "🖤", "💕", "✨", "🌙"];
+
+    function spawn() {
+      const h = document.createElement("div");
+      h.className = "heart-bg";
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + "%";
+      h.style.fontSize = (18 + Math.random() * 25) + "px";
+      h.style.animationDuration = (6 + Math.random() * 6) + "s";
+      h.style.willChange = "transform, opacity";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 12000);
+    }
+
+    // دفعة أولى
+    spawn(); spawn(); spawn();
+    // ثم معدل أقل (800ms بدل 500ms) لتقليل استهلاك الـ CPU
+    setInterval(spawn, 800);
+  }
+
+  // ===== تشغيل كل حاجة =====
+  let appStarted = false;
+  function startApp() {
+    if (appStarted) return;
+    appStarted = true;
+    startCounter();
+    startHearts();
+  }
+
+  // ===== عند إعادة فتح الصفحة =====
+  if (sessionStorage.getItem("unlocked") === "yes") {
+    lockEl.style.display = "none";
+
+    if (sessionStorage.getItem("opened") === "yes") {
+      envEl.classList.add("visible");
+      contentEl.style.display = "block";
+      startApp();
+
+      const unlock = () => {
+        if (songEl.paused) {
+          try { songEl.currentTime = START_SECOND; } catch(e) {}
+          songEl.volume = TARGET_VOLUME;
+          songEl.play().catch(() => {});
+        }
+      };
+      document.addEventListener("touchstart", unlock, { once: true, passive: true });
+      document.addEventListener("click", unlock, { once: true });
+    } else {
+      envEl.classList.add("visible");
+    }
+  }
+</script>
+
+</body>
+</html>
